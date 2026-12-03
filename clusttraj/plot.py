@@ -248,7 +248,7 @@ def plot_tsne(
         coords = tsne.fit_transform(squareform(distmat))
 
     except ValueError as e:
-        if "perplexity must be less than n_samples" in str(e):
+        if "must be less than n_samples" in str(e):
             # Reduce the perplexity to the smallest value recommended
             # to avoid n_samples < perplexity
             tsne = manifold.TSNE(**_tsne_kwargs(clust_opt, perplexity=5))
